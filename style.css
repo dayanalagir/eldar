@@ -1,7 +1,7 @@
 :root{--h:#1E5A43;--h2:#B9C2C0;--bg:#f3ecdc;--card:#fffaf0;--ink:#2a2118;--soft:#6c5f50;--line:#d9ccb2;--ok:#2e7d4f;--bad:#b3402e}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
-main{max-width:680px;margin:0 auto;padding:14px 16px 90px}
+main{max-width:680px;margin:0 auto;padding:14px 16px 110px}main.in{animation:pin .32s ease-out}@keyframes pin{from{opacity:0;transform:translateY(10px)}}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:1.1rem 0 .6rem}h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
 p{margin:0 0 .8rem}.soft{color:var(--soft)}.small{font-size:.88rem}
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--h);outline-offset:2px}
@@ -34,3 +34,14 @@ table.t{width:100%;border-collapse:collapse}table.t td{padding:.45rem .4rem;bord
 .tw{animation:tw 2.4s ease-in-out infinite}.flame{animation:fl .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.bob{animation:bob 4s ease-in-out infinite}.drift{animation:drift 80s linear infinite}.fall{animation:fall 5s linear infinite}.flash{animation:flash 7s linear infinite}.sway{}
 @keyframes tw{50%{opacity:.35}}@keyframes fl{to{transform:scale(.85,1.12)}}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(440px)}}@keyframes fall{to{transform:translate(-18px,270px)}}@keyframes flash{0%,92%,96%,100%{opacity:0}94%,98%{opacity:1}}@keyframes fly{to{left:110%;top:60px}}
 @media (prefers-reduced-motion:reduce){.tw,.flame,.bob,.drift,.fall,.flash,.owl{animation:none}.owl{left:auto;right:10px}}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+#nav button{flex:1;background:none;border:0;min-height:54px;font-size:.72rem;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px}#nav svg{width:24px;height:24px}#nav [aria-current]{color:var(--h);font-weight:700;background:#0000000d}
+.rel{position:relative}.portal{position:absolute;right:10px;bottom:10px;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;filter:drop-shadow(0 0 10px #5df2b0aa);animation:bob 4s ease-in-out infinite}.portal svg{width:62px;height:78px}.portal span{background:#0c3a2b;color:#d9ffee;font-size:.74rem;font-weight:700;padding:.15rem .5rem;border-radius:10px;border:1px solid #c9a23a}
+.spin{animation:spin 6s linear infinite;transform-origin:30px 40px}@keyframes spin{to{transform:rotate(360deg)}}
+.warp{position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#eafff5 0,#5df2b0 18%,#1e5a43 45%,#06241a 100%);clip-path:circle(0 at var(--x) var(--y));animation:warp .65s cubic-bezier(.6,0,.9,.6) forwards}.warp.out{clip-path:none;animation:wout .6s ease-out forwards}@keyframes warp{to{clip-path:circle(150vmax at var(--x) var(--y))}}@keyframes wout{to{opacity:0}}
+.ava{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--h)}
+.album{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.album img{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 2px 6px #0003}.album img:nth-child(odd){transform:rotate(-2deg)}.album img:nth-child(even){transform:rotate(2deg)}
+.scene{box-shadow:0 6px 18px #0003}.smoke{animation:smoke 6s ease-out infinite;transform-box:fill-box}@keyframes smoke{from{opacity:.7;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(14px,-46px) scale(1.6)}}
+.opt,.tile,.btn{transition:transform .08s,box-shadow .15s}.opt:active,.tile:active,.btn:active{transform:scale(.98)}.tile:hover{box-shadow:0 3px 10px #0002}
+.opt.ok{animation:pop .3s}@keyframes pop{50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){main.in,.portal,.spin,.warp,.smoke,.opt.ok{animation:none}.warp{display:none}}
