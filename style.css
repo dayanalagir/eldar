@@ -153,3 +153,7 @@ main:is([data-p=sort],[data-p=gate]){background:color-mix(in srgb,var(--bg) 94%,
 .fg label{display:block;margin:10px 0}.fg select{padding:.5rem;border:2px solid var(--line);border-radius:10px;background:var(--card);max-width:100%}.fg input[type=text],.fg textarea{width:100%}.fe{background:var(--bg)}.ib{width:40px;height:40px;border:1px solid var(--line);border-radius:9px;background:var(--card)}.ib[disabled]{opacity:.35}
 .nolet .spr.md{display:none}@media (max-width:560px){.tools #fm,.tools #fp{display:none}}
 .toast{width:max-content;max-width:min(88vw,460px);text-align:center}.pano[data-stage=wand] .spr{width:clamp(92px,21%,190px)}
+.pano .trn{top:auto;bottom:8px;margin:0}.pano .wcap{left:60px;right:60px;bottom:8px;min-height:44px;display:flex;flex-wrap:wrap;gap:0 .3em;align-items:center;justify-content:center}.pano .wcap[hidden]{display:none}
+.pano .ow3{width:clamp(64px,13%,120px)}.pano .xl{width:clamp(130px,30%,300px)}.pano .bl{width:clamp(44px,8%,78px)}
+#yard:empty{display:none}#yard:empty::before{content:none!important}main[data-p=archie] .btn{white-space:nowrap;padding-inline:.6rem}.ho{right:4%}
+.pano .xl{filter:saturate(.45) brightness(.82) drop-shadow(0 10px 12px #0007)}.pano .xl:hover{filter:saturate(.6) brightness(1.05) drop-shadow(0 0 12px #ffe08a)}@media (min-width:900px){main[data-p=archie]>h1{grid-column:1/-1}}
