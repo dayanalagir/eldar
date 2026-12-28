@@ -1,6 +1,6 @@
 /* Школа Эльдара: движок. Тексты и цены лежат в data.js, уроки в de1.js */
 const KEY = "el-state", V = $("#view"), TOP = $("#top"), FOOT = $("#foot");
-const fresh = () => ({ v:1, exams:{}, ts:0, house:"", pts:0, sn:0, les:{}, miss:[], home:{ stage:0, own:[], on:{ live:[], bed1:[], bed2:[], bath:[] } }, mar:[], tasks:{}, coup:[], log:[], set:{ de:{ days:[1,3,5], time:"20:00", min:20 }, en:{ days:[2,4,6], time:"20:00", min:20 } }, care:0, qd:{}, guest:false });
+const fresh = () => ({ v:1, exams:{}, ui:{ fs:0, dark:false }, arch:{ food:70, walk:70, t:Date.now() }, star:{}, own:[], ts:0, house:"", pts:0, sn:0, les:{}, miss:[], home:{ stage:0, own:[], on:{ live:[], bed1:[], bed2:[], bath:[] } }, mar:[], tasks:{}, coup:[], log:[], set:{ de:{ days:[1,3,5], time:"20:00", min:20 }, en:{ days:[2,4,6], time:"20:00", min:20 } }, care:0, qd:{}, guest:false });
 let S = fresh(); try { S = Object.assign(S, JSON.parse(LS(KEY)||"{}")); } catch(e){}
 const now = new Date(), HOUR = now.getHours(), SEAS = SEASON(now.getMonth()), SEED = Math.floor(Math.random()*1e4), WEATHER = pickWeather(SEAS, SEED);
 const sky = () => ({ hour:HOUR, weather:WEATHER, season:SEAS, seed:SEED, col:(HOUSES[S.house]||HOUSES.s)[1], col2:(HOUSES[S.house]||HOUSES.s)[2] });
@@ -192,4 +192,4 @@ PAGES.cab = () => { const D="вс пн вт ср чт пт сб".split(" "), sch
   $$("[data-c]").forEach(b=>b.onclick=()=>{ S.sn-=+b.dataset.z; S.coup.push([b.dataset.c,today()]); log("coupon",b.dataset.c); save(); toast("Заказ улетел с совой к Даяне"); go("cab"); });
   $("#resort").onclick=()=>{ S.house=""; save(); go("sort"); }; const o=$("#out"); if (o) o.onclick=async()=>{ await push(); Cloud.set(null); S.guest=false; save(); go("gate"); }; const i=$("#in"); if (i) i.onclick=()=>{ S.guest=false; go("gate"); }; };
 
-start(); pull();
+
