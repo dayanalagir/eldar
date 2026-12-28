@@ -78,4 +78,4 @@ const home2 = PAGES.home; PAGES.home = () => { home2(); const L3=(k,ic,n)=>`<but
   const h=[...V.querySelectorAll("h2")].find(x=>x.textContent==="За стенами"); if (h) { h.textContent="Окрестности"; h.nextElementSibling.innerHTML=L3("hut","hutI","Сторожка")+L3("forest","tree","Тёмный бор")+L3("lake","wave","Озеро")+L3("market","bag","Торговый ряд")+L3("inn","mug","Трактир")+loc("mar","fire","Раскринжовка",TIP.mar); h.nextElementSibling.insertAdjacentHTML("afterend",`<h2>Обычный мир</h2><div class="locs">${loc("house","home","Изумрудный",TIP.house)}${loc("archie","yard","Двор Арчи",TIP.archie)}${loc("cab","cab","Кабинет",TIP.cab)}</div>`); }
   const p=$("#portal span"); if (p) p.textContent="В обычный мир"; gift(); };
 
-applyUI(); start(); pull();
+
