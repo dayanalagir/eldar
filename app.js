@@ -1,6 +1,6 @@
 /* Школа Эльдара: движок. Тексты и цены лежат в data.js, уроки в de1.js */
 const KEY = "el-state", V = $("#view"), TOP = $("#top"), FOOT = $("#foot");
-const fresh = () => ({ v:1, exams:{}, find:{}, spell:{}, inv:{}, pos:"ch", rv:{}, cups:{}, quest:[], ui:{ fs:0, dark:false }, arch:{ food:70, walk:70, t:Date.now() }, star:{}, own:[], ts:0, house:"", pts:0, sn:0, les:{}, miss:[], home:{ stage:0, own:[], on:{ live:[], bed1:[], bed2:[], bath:[] } }, mar:[], tasks:{}, coup:[], log:[], set:{ de:{ days:[1,3,5], time:"20:00", min:20 }, en:{ days:[2,4,6], time:"20:00", min:20 } }, care:0, qd:{}, guest:false });
+let fresh = () => ({ v:1, exams:{}, find:{}, spell:{}, inv:{}, pos:"ch", rv:{}, cups:{}, quest:[], ui:{ fs:0, dark:false }, arch:{ food:70, walk:70, t:Date.now() }, star:{}, own:[], ts:0, house:"", pts:0, sn:0, les:{}, miss:[], home:{ stage:0, own:[], on:{ live:[], bed1:[], bed2:[], bath:[] } }, mar:[], tasks:{}, coup:[], log:[], set:{ de:{ days:[1,3,5], time:"20:00", min:20 }, en:{ days:[2,4,6], time:"20:00", min:20 } }, care:0, qd:{}, guest:false });
 let S = fresh(); try { S = Object.assign(S, JSON.parse(LS(KEY)||"{}")); } catch(e){}
 const now = new Date(), HOUR = now.getHours(), SEAS = SEASON(now.getMonth()), SEED = Math.floor(Math.random()*1e4), WEATHER = pickWeather(SEAS, SEED);
 const sky = () => ({ hour:HOUR, weather:WEATHER, season:SEAS, seed:SEED, col:(HOUSES[S.house]||HOUSES.s)[1], col2:(HOUSES[S.house]||HOUSES.s)[2] });
