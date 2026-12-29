@@ -21,7 +21,7 @@ const PFILE = "eldar-progress.json", FFILE = "eldar-feedback.json";
 function report(){ const L = window.LESSONS; return { at:new Date().toISOString(), house:S.house, pts:S.pts, sn:S.sn, stage:S.home.stage, own:S.home.own.length, mar:S.mar.length, set:S.set,
   lessons:L.map(l=>{ const p=S.les[l.id]||{}; return { id:l.id, t:l.t, lang:l.lang, step:p.step||0, of:STEPS.length, done:p.done||"", ok:p.ok||0, bad:p.bad||[], help:p.help||[], sp:p.sp||"", wr:p.wr||"" }; }), exams:S.exams||{}, miss:S.miss.slice(-40), log:S.log.slice(-80), tasks:S.tasks, coup:S.coup }; }
 async function push(){ if (!Cloud.conf()||!dirty) return; dirty=false; try { await Cloud.putJSON(PFILE, { report:report(), state:S }); } catch(e){ dirty=true; } }
-async function pull(){ if (!Cloud.conf()) return; try { const o=await Cloud.getJSON(PFILE); if (o?.state && o.state.ts>S.ts) { S=Object.assign(fresh(),o.state); localStorage.setItem(KEY,JSON.stringify(S)); if (page!=="lesson") start(); } else if (!o) { dirty=true; push(); } const f=await Cloud.getJSON(FFILE); if (f?.items) { FB=f.items; if (page==="home") go("home"); } } catch(e){} }
+async function pull(){ if (!Cloud.conf()) return; try { const o=await Cloud.getJSON(PFILE); if (o?.state && o.state.ts>S.ts) { S=Object.assign(fresh(),o.state); localStorage.setItem(KEY,JSON.stringify(S)); if (page!=="lesson") start(); } else if (!o) { dirty=true; push(); } const f=await Cloud.getJSON(FFILE); if (f?.med&&JSON.stringify(f.med)!==JSON.stringify(S.medO)) { S.medO=f.med; save(); } if (f?.items) { FB=f.items; if (page==="home") go("home"); } } catch(e){} }
 let FB = [];
 addEventListener("visibilitychange", () => { if (document.hidden) push(); });
 

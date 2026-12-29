@@ -1,6 +1,7 @@
 /* Двенадцатый слой: «В жизни». Ситуации из настоящей жизни, живой клуб сериалов, дневник «Пригодилось».
    S.sit["apt"+"de"] = день, S.clubw["0de"] = день, S.used = [[день, язык, текст]] */
 S.sit ||= {}; S.clubw ||= {}; S.used ||= [];
+{ const start12=start; start=function(...a){ S.sit ||= {}; S.clubw ||= {}; S.used ||= []; S.med ||= {}; S.medO ||= {}; S.medX ||= {}; return start12(...a); }; }
 if (!LPAGE.includes("life")) LPAGE.push("life"); if (!LPAGE.includes("club")) LPAGE.push("club");
 const LI = l => l==="en"?1:0, sitDone = l => LIFE.filter(x=>S.sit[x.id+l]).length;
 /* Слова ситуаций и фразы клуба растут в Теплице вместе со словами уроков */
@@ -53,4 +54,3 @@ const trainL=PAGES.train; PAGES.train=(...a)=>{ trainL(...a); const g=V.querySel
 const planL=planToday; planToday=function(){ const P=planL(), l=S.cur, d=Object.values(S.sit).includes(today()); if (nextLesson(l)?.id!==window.LESSONS.find(z=>z.lang===l)?.id&&(d||dnum()%2===0)) P.push({ t:"Ситуация из жизни: "+(d?"разобрана":nextSit(l).t.toLowerCase()), m:10, ok:d, go:["life",d?"":nextSit(l).id] }); return P; };
 const repL=report; report=function(){ return { ...repL(), sit:S.sit, used:S.used.slice(-40) }; };
 Object.assign(HELP,{ life:["В жизни","Выбери ситуацию: сначала десять слов, потом разговор с вариантами, потом тот же разговор сам.","Язык переключается вверху, все ситуации есть на обоих.","Записывай внизу, когда язык пригодился по-настоящему."], club:["Клуб сериалов","Открой серию, выучи шесть фраз и сделай хотя бы три задания из пяти.","Записи сохраняются сами."] });
-applyUI(); start(); if (location.hash!=="#pv") pull();
