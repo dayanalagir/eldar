@@ -3,13 +3,13 @@
 Английский и немецкий на одном сайте: https://dayanalagir.github.io/eldar/ . Кабинет Даяны: `teacher.html`.
 
 - `data.js` — обращения, аффирмации, забота, реплики Арчи и профессора, марафон, цены магазина, этапы стройки. Правьте текст в кавычках и числа.
-- `de1.js`, `de1b.js`, `de2.js`, `de3.js`, `de4.js`, `de5.js`, `de6.js`, `de7.js`, `de8.js`, `de9.js`, `de10.js`, `de11.js`, `de12.js`, `de13.js` — уроки немецкого 1–54. Новые уроки дописываются в том же виде.
+- `de1.js`, `de1b.js`, `de2.js`, `de3.js`, `de4.js`, `de5.js`, `de6.js`, `de7.js`, `de8.js`, `de9.js`, `de10.js`, `de11.js`, `de12.js`, `de13.js`, `de14.js` — уроки немецкого 1–60. Новые уроки дописываются в том же виде.
 - `more.js` — зал с преподавателями, словарь, двор Арчи, кольцебол на метле, дуэли, размер шрифта и тёмный режим.
 - `magic.js` — зал, комнаты замка, Кубок школы, соперники, палочка и квест «Семь осколков Тишины».
 - `story.js` — пролог, окрестности замка, позиции и команды, заклинания, зелья, полка трофеев.
 - `scenes.js` — сцены всех мест с кликабельными предметами и интерактивный пролог.
 - `halls.js` — круговые фотозалы, жители, игры «Найди предмет» и «Подай блюдо».
-- `pano` — круговые снимки Poly Haven (polyhaven.com), лицензия CC0. Авторы: Andreas Mischok, Dario Barresi, Dimitrios Savva, Greg Zaal, Jarod Guest, Oliksiy Yakovlyev, Rico Cilliers, Savva Zakharov, Sergej Majboroda.
+- `pano` — круговые снимки Poly Haven (polyhaven.com), лицензия CC0. Авторы: Andreas Mischok, Dario Barresi, Dimitrios Savva, Elvis Posa, Greg Zaal, Grzegorz Wronkowski, Jarod Guest, Oliksiy Yakovlyev, Rico Cilliers, Savva Zakharov, Sergej Majboroda. В `pano/h` — крупные версии 4096×2048 для компьютера, в `pano/t` — карточки. Из снимка Большого зала убраны потолочные вентиляторы, снимки Совиной горы и подземелья затемнены.
 - `pals` — фотографии Арчи.
 - `art.js` — рисунки: зал, участок, дом, комнаты, люстры, гирлянды.
 - `app.js` — сам сайт, `teacher.js` — кабинет, `lib.js` — вход и хранилище (как на сайте english).

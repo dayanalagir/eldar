@@ -116,7 +116,7 @@ main[data-p=home]{display:flex;flex-direction:column}.colA,.colB{display:content
 .pano .cn{width:clamp(14px,2.6%,24px)}.pano .bl{width:clamp(30px,6%,56px)}
 .dsh{background:linear-gradient(#6b4527,#3d2614)}.dsh span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:radial-gradient(#fffdf5 0 58%,#d9cba6 60% 70%,#f6eed8 72%);box-shadow:0 4px 8px #0008}
 @media (max-width:480px){.hallw .ctag{font-size:.6rem;padding:0 .25rem}.dsh span{width:54px;height:54px;font-size:1.7rem}.pbar [data-msg]{flex-basis:100%!important}.pbar{flex-wrap:wrap}}
-body:has(main[data-p=sort]){background:linear-gradient(#0a0805aa,#0a080566),url(pano/hall.jpg) 38% 45%/auto 170% fixed}body:has(main[data-p=gate]){background:linear-gradient(#07091988,#07091944),url(pano/owls.jpg) 40% 40%/auto 160% fixed}
+body:has(main[data-p=sort]){background:linear-gradient(#0a0805aa,#0a080566),url(pano/hall.jpg) 64% 40%/auto 170% fixed}body:has(main[data-p=gate]){background:linear-gradient(#07091988,#07091944),url(pano/owls.jpg) 60% 40%/auto 160% fixed}
 main:is([data-p=sort],[data-p=gate]){background:color-mix(in srgb,var(--bg) 94%,transparent);border-radius:18px;box-shadow:0 20px 60px #000b;margin-top:clamp(12px,7vh,90px);padding-bottom:24px;margin-bottom:40px}
 @media (max-width:700px){main:is([data-p=sort],[data-p=gate]){margin-left:10px;margin-right:10px}}
 /* ---------- Седьмой слой ---------- */
@@ -190,3 +190,4 @@ main:is([data-p=sort],[data-p=gate]){background:color-mix(in srgb,var(--bg) 94%,
 body[data-ll=en] [data-c="ä"],body[data-ll=en] [data-c="ö"],body[data-ll=en] [data-c="ü"],body[data-ll=en] [data-c="ß"]{display:none}body[data-ll=en] .row:has(>[data-c="ä"]){display:none}body[data-ll=en].node #view .en.small,body[data-ll=en].node table.t td:nth-child(3){display:none}
 @media (max-width:560px){.tools #lt{display:none}.tr2{grid-template-columns:1fr}#nav button{font-size:.62rem;padding-inline:0;min-width:0}}
 @media (min-width:900px){#view[data-p=school]>.cur2,#view[data-p=school]>h1{grid-column:1/-1;column-span:all}}
+.pano .hth{width:clamp(74px,15%,150px)}.pano .hth svg{width:100%;height:auto;filter:drop-shadow(0 8px 8px #0007)}
