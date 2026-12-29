@@ -62,4 +62,3 @@ const medF = PAGES.med; PAGES.med = (a,b) => { medF(a,b); if (a||GL()!=="de") re
 const planF=planToday; planToday=function(){ const P=planF(); if (S.cur==="de"&&fOpen()&&medDone("de")>=9&&dnum()%2===0) { const nx=FALL.find(c=>!FS().c[c.id]?.d), did=FALL.some(c=>FS().c[c.id]?.d===today()); if (nx||did) P.push({ t:"Fachsprachprüfung: "+(did?"пациент принят":nx.n), m:20, ok:did, go:["fsp",did?"":nx.id] }); } return P; };
 const repF=report; report=function(){ const f=FS(); return { ...repF(), fsp:{ t:f.t, c:FALL.filter(c=>f.c[c.id]?.p1!=null).map(c=>{ const s=f.c[c.id]; return [c.n,s.p1,s.kw??null,s.sc??null,s.txt||""]; }) } }; };
 HELP.fsp=["Fachsprachprüfung","Сначала прочитай, как устроен экзамен, потом бери первого пациента с подсказками.","Записывай всё важное: записи пригодятся для письма и доклада.","Когда станет легко, включи режим «Экзамен»."];
-applyUI(); start(); if (location.hash!=="#pv") pull();
