@@ -1,10 +1,10 @@
-/* Хранилище прогресса и вход: тот же механизм, что на сайте english */
+/* Хранилище прогресса и вход: свои хранилища eldar-progress и eldar-login, механизм тот же, что на сайтах english и dina */
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS = k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, VIEW = false;
 const Cloud = {
   key: () => window.TEACHER||VIEW ? "el-t-cloud" : "el-cloud",
-  conf(){ try { return JSON.parse(LS(this.key())||"null"); } catch(e){ return null; } },
+  conf(){ try { const c=JSON.parse(LS(this.key())||"null"); return c&&c.repo==="eldar-progress"?c:null; } catch(e){ return null; } },
   set(c){ c ? localStorage.setItem(this.key(), JSON.stringify(c)) : localStorage.removeItem(this.key()); },
   req(path, opt={}, accept="application/vnd.github+json"){
     const c = opt.conf || this.conf(); if (!c) return Promise.reject(new Error("нет настроек"));
@@ -29,10 +29,10 @@ const Cloud = {
   putJSON(name, o, known){ return this.put(name, new TextEncoder().encode(JSON.stringify(o)), true, known); }
 };
 const Auth = {
-  repo:"english-login", owner: window.CONFIG.github || location.hostname.split(".")[0],
+  repo:"eldar-login", store:"eldar-progress", owner: window.CONFIG.github || location.hostname.split(".")[0],
   b64: u => { let s=""; u.forEach(b=>s+=String.fromCharCode(b)); return btoa(s); }, un: s => Uint8Array.from(atob(s),c=>c.charCodeAt(0)),
   norm: s => s.trim().toLowerCase().normalize("NFKC"),
-  async id(kind, s){ return [...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(`english:${kind}:${s}`)))].slice(0,16).map(b=>b.toString(16).padStart(2,"0")).join(""); },
+  async id(kind, s){ return [...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(`eldar:${kind}:${s}`)))].slice(0,16).map(b=>b.toString(16).padStart(2,"0")).join(""); },
   async key(pass, salt, iter){ const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass.normalize("NFKC")),"PBKDF2",false,["deriveKey"]); return crypto.subtle.deriveKey({ name:"PBKDF2", hash:"SHA-256", salt, iterations:iter },k,{ name:"AES-GCM", length:256 },false,["encrypt","decrypt"]); },
   async seal(pass, role, o, iter=600000){ const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)); const d=await crypto.subtle.encrypt({ name:"AES-GCM", iv },await this.key(pass,salt,iter),new TextEncoder().encode(JSON.stringify(o))); return { v:1, role, iter, salt:this.b64(salt), iv:this.b64(iv), data:this.b64(new Uint8Array(d)) }; },
   async open(pass, box){ try { return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name:"AES-GCM", iv:this.un(box.iv) },await this.key(pass,this.un(box.salt),box.iter),this.un(box.data)))); } catch(e){ return null; } },
@@ -40,7 +40,7 @@ const Auth = {
   /* Читать можно без ключа, писать только с ключом */
   async box(id){ let r; try { r=await fetch(`https://api.github.com/repos/${this.owner}/${this.repo}/contents/${id}.json`,{ cache:"no-store", headers:{ Accept:"application/vnd.github.raw+json" } }); } catch(e){ throw new Error("Нет связи. Проверьте интернет и попробуйте ещё раз."); } if (r.status===404) return null; if (r.status===403||r.status===429) throw new Error("Слишком много попыток подряд. Попробуйте через час."); if (!r.ok) throw new Error("Ошибка "+r.status); return r.json(); },
   at(conf){ return { owner:this.owner, repo:this.repo, token:conf.token }; },
-  async write(conf, id, o){ const c=this.at(conf), p=`/contents/${id}.json`, g=await Cloud.req(p,{ conf:c }), sha=g.ok?(await g.json()).sha:undefined; const r=await Cloud.req(p,{ conf:c, method:"PUT", body:JSON.stringify({ message:"login", content:btoa(JSON.stringify(o)), sha }) }); if (!r.ok) throw new Error(r.status===404||r.status===403?"Ключ не имеет доступа к english-login. В настройках ключа выберите оба репозитория и Contents: Read and write.":"Ошибка "+r.status); },
+  async write(conf, id, o){ const c=this.at(conf), p=`/contents/${id}.json`, g=await Cloud.req(p,{ conf:c }), sha=g.ok?(await g.json()).sha:undefined; const r=await Cloud.req(p,{ conf:c, method:"PUT", body:JSON.stringify({ message:"login", content:btoa(JSON.stringify(o)), sha }) }); if (!r.ok) throw new Error(r.status===404||r.status===403?"Ключ не имеет доступа к eldar-login. В настройках ключа выберите оба репозитория и Contents: Read and write.":"Ошибка "+r.status); },
   async drop(conf, id){ const c=this.at(conf), p=`/contents/${id}.json`, g=await Cloud.req(p,{ conf:c }); if (g.ok) await Cloud.req(p,{ conf:c, method:"DELETE", body:JSON.stringify({ message:"done", sha:(await g.json()).sha }) }); },
 
   check(login, p1, p2){ if (this.norm(login).length<3) return "Логин слишком короткий: нужно хотя бы три знака."; if (p1.length<10) return "Пароль короткий: нужно хотя бы десять знаков. Проще всего взять три слова подряд."; if (/^\d+$/.test(p1)||new Set(p1).size<5) return "Такой пароль легко угадать. Возьмите три слова, которые не связаны между собой."; if (p1.toLowerCase().includes(this.norm(login))) return "Пароль не должен содержать логин."; if (p1!==p2) return "Пароли не совпали. Введите ещё раз."; return ""; },
