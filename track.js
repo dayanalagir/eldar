@@ -92,4 +92,3 @@ const rep9 = report; report = function(){ return { ...rep9(), trk:S.trk||{ de:"o
 const train9 = PAGES.train; PAGES.train = (...a) => { train9(...a); V.querySelector("h1").insertAdjacentHTML("afterend",curBar()); };
 const dict9 = PAGES.dict; PAGES.dict = (...a) => { dict9(...a); V.querySelector("h1")?.insertAdjacentHTML("afterend",curBar()); };
 const start9 = start; start = function(){ seed9(); start9(); };
-applyUI(); start(); if (location.hash!=="#pv") pull();
