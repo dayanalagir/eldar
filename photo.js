@@ -1,4 +1,4 @@
-/* Пятнадцатый слой: ракурсы вместо панорам. Работает и на сайте Эльдара, и в кабинете (там только хранение). */
+/* Пятнадцатый слой: ракурсы вместо панорам. Работает и на сайте Эльдара, и в кабинете (там нужен только ключ). */
 const PHOTO = (() => {
   const url={}, blobs={}; let db=null;
   const open=()=>db||(db=new Promise((ok,no)=>{ const r=indexedDB.open("eldar-photo",1); r.onupgradeneeded=()=>r.result.createObjectStore("p"); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }));
@@ -6,11 +6,12 @@ const PHOTO = (() => {
   const keep=async(n,b)=>{ const d=await open(); return new Promise((ok,no)=>{ const t=d.transaction("p","readwrite"); t.objectStore("p").put(b,n); t.oncomplete=ok; t.onerror=()=>no(t.error); }); };
   const take=(n,b)=>{ if (url[n]) URL.revokeObjectURL(url[n]); blobs[n]=b; url[n]=URL.createObjectURL(b); };
   const local=async()=>{ try { for (const [n,b] of await all()) if (PH[n]) take(n,b); } catch(e){} };
-  const conf=()=>{ const g=k=>{ try { const c=JSON.parse(LS(k)||"null"); return c&&c.repo==="eldar-progress"?c:null; } catch(e){ return null; } }; return g("el-cloud")||g("el-t-cloud"); };
-  /* Догрузить недостающее из закрытого хранилища; вернёт, сколько пришло новых */
-  const fetchNew=async()=>{ const c=conf(); if (!c) return 0; const raw="application/vnd.github.raw+json", r=await Cloud.req("/contents/photo/index.json",{ conf:c },raw); if (!r.ok) return 0; let n=0; for (const k of (await r.json()).names||[]) { if (url[k]||!PH[k]) continue; const f=await Cloud.req(`/contents/photo/${k}.jpg`,{ conf:c },raw); if (!f.ok) continue; const b=new Blob([await f.arrayBuffer()],{ type:"image/jpeg" }); await keep(k,b).catch(()=>{}); take(k,b); n++; } return n; };
+  /* Ключ: из ссылки #k=…, из этого браузера или от Даяны через eldar-feedback.json */
+  const m=/^#k=([\w-]{22})$/.exec(location.hash); if (m) { try { localStorage.setItem("el-phk",m[1]); } catch(e){} history.replaceState(null,"",location.pathname+location.search); }
+  let mem=m?m[1]:null; const key=()=>mem||LS("el-phk"), setKey=k=>{ if (/^[\w-]{22}$/.test(k||"")&&k!==key()) { mem=k; try { localStorage.setItem("el-phk",k); } catch(e){} return true; } return false; };
+  const fetchNew=async part=>{ const k=key(); if (!k) return 0; const raw=Uint8Array.from(atob(k.replace(/-/g,"+").replace(/_/g,"/")+"=="),c=>c.charCodeAt(0)), ck=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]), first=["p61","p26","p40","p64","p24","p9"], Q=[...first,...Object.keys(PH).filter(x=>!first.includes(x))].filter(x=>PH[x]&&!url[x]); let n=0; const one=async()=>{ while (Q.length) { const x=Q.shift(); try { const r=await fetch(`photo/${x}.bin`); if (!r.ok) continue; const u=new Uint8Array(await r.arrayBuffer()), b=new Blob([await crypto.subtle.decrypt({ name:"AES-GCM", iv:u.slice(0,12) },ck,u.slice(12))],{ type:"image/jpeg" }); await keep(x,b).catch(()=>{}); take(x,b); n++; part?.(x); } catch(e){} } }; await Promise.all([1,2,3,4,5,6].map(one)); return n; };
   const names=key=>PHR[key==="common"?"common_"+(window.S_HOUSE?.()||"g"):key], has=key=>{ const n=names(key); return !!n&&n.every(x=>url[x]); };
-  return { url, blobs, local, keep, take, fetchNew, names, has };
+  return { url, blobs, local, keep, take, fetchNew, names, has, key, setKey };
 })();
 if (!window.TEACHER) (() => {
   window.S_HOUSE=()=>S.house||"g"; const ORIG={}, eg0={}; let cur=null;
@@ -36,7 +37,6 @@ if (!window.TEACHER) (() => {
   /* Обложки карточек тоже меняются на снимки */
   const cov=()=>{ for (const e of V.querySelectorAll('[style*="pano/"]')) { const s=e.getAttribute("style"), t=s.replace(/pano\/(?:t\/|h\/)?([a-z_]+)\.jpg/g,(m,k)=>PHOTO.has(k)?PHOTO.url[PHOTO.names(k)[0]]:m); if (t!==s) e.setAttribute("style",t); } }; let cq=0; new MutationObserver(()=>{ if (!cq) cq=requestAnimationFrame(()=>{ cq=0; cov(); }); }).observe(V,{ childList:true, subtree:true });
   const redo=()=>{ PHOTO.applyAll(); if (!["lesson","exam","gate","prolog","sort"].includes(page)&&!document.querySelector(".modal")&&(V.querySelector(".pano")||V.querySelector('[style*="pano/"]'))) { const y=scrollY; go(page,typeof arg==="undefined"?"":arg,true); scrollTo(0,y); } };
-  PHOTO.sync=()=>PHOTO.fetchNew().then(n=>{ if (n) { redo(); toast("Замок преобразился: новых видов "+n); } }).catch(()=>{});
-  const pullP=pull; pull=async(...a)=>{ await pullP(...a); PHOTO.sync(); };
+  let busy=null, hall=false; PHOTO.sync=()=>busy ||= PHOTO.fetchNew(()=>{ if (!hall&&PHOTO.has("hall")) { hall=true; redo(); } }).then(n=>{ if (n) { redo(); toast("Замок преобразился"); } }).catch(()=>{}).finally(()=>{ busy=null; });
 })();
-if (!window.TEACHER) PHOTO.local().then(()=>PHOTO.applyAll()).catch(()=>{}).then(()=>{ applyUI(); start(); if (location.hash!=="#pv") { if (Cloud.conf()) pull(); else PHOTO.sync(); } });
+if (!window.TEACHER) PHOTO.local().then(()=>PHOTO.applyAll()).catch(()=>{}).then(()=>{ applyUI(); start(); if (location.hash!=="#pv") { pull(); PHOTO.sync(); } });
