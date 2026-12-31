@@ -47,9 +47,12 @@ const palSVG = k => k==="archie" ? `<img class="ava" src="pals/archie-${pick(["c
 const palSay = (k, t) => `<div class="who">${palSVG(k)}<div class="bub"><b>${PALS[k][0]}</b><br>${esc(t||pick(PALS[k][2]))}</div></div>`;
 
 /* ---------- Вход ---------- */
+let usedInv=false;
 PAGES.gate = () => { const inv = (location.hash.match(/#i=([a-z0-9]+)/)||[])[1];
+  /* Ссылка уже сработала или устарела: тогда это обычный вход */
+  if (inv) (async()=>{ try { const b=await Auth.box(await Auth.id("invite",inv)), o=b&&await Auth.open(inv,b); if ((!o||o.till<Date.now())&&page==="gate"&&location.hash.includes(inv)) { history.replaceState(null,"",location.pathname); usedInv=true; go("gate"); } } catch(e){} })();
   V.innerHTML = `<h1>Школа языков и волшебства</h1><p>Английский и немецкий для Эльдара. Баллы факультета, дом в Изумрудном и Арчи у окна.</p>
-  <form id="af" class="card"><h2>${inv?"Придумай логин и пароль":"Вход"}</h2>${inv?'<p class="soft small">Это приглашение от Даяны. Логин и пароль придумываешь сам, потом входишь с ними с любого устройства.</p>':""}${Auth.fields(!!inv, LS("el-user")||"")}<button class="btn w" type="submit">${inv?"Создать и войти":"Войти"}</button></form>
+  <form id="af" class="card"><h2>${inv?"Придумай логин и пароль":"Вход"}</h2>${!inv&&usedInv?'<p class="small">Приглашение по этой ссылке уже использовано или устарело. Войди со своим логином и паролем. Если их ещё нет, попроси у Даяны новую ссылку.</p>':""}${inv?'<p class="soft small">Это приглашение от Даяны. Логин и пароль придумываешь сам, потом входишь с ними с любого устройства.</p>':""}${Auth.fields(!!inv, LS("el-user")||"")}<button class="btn w" type="submit">${inv?"Создать и войти":"Войти"}</button></form>
   ${inv?"":`<details class="card"><summary><b>Нет логина или забыл пароль</b></summary><p class="small" style="margin:.6rem 0 0">Напиши Даяне. Она пришлёт ссылку, по которой ты сам придумаешь логин и новый пароль. Прогресс сохранится.</p></details><p class="soft small">Можно начать и без входа: прогресс останется в этом браузере и переедет в облако, когда войдёшь.</p><button class="btn gh w" id="guest">Начать без входа</button>`}`;
   Auth.bind(async (l,p) => { if (inv) { const a=await Auth.accept(inv); a.conf.repo=Auth.store; await Auth.signUp("eldar",l,p,a.conf); Cloud.set(a.conf); await Auth.drop(a.conf,a.id).catch(()=>{}); history.replaceState(null,"",location.pathname); } else { const r=await Auth.signIn(l,p); if (r.role==="teacher") { localStorage.setItem("el-t-cloud",JSON.stringify(r.conf)); localStorage.setItem("el-t-user",r.name); location.href="teacher.html"; return; } Cloud.set(r.conf); localStorage.setItem("el-user",r.name); }
     /* Прогресс уже есть в облаке: берём тот, где пройдено больше уроков, при равенстве облачный */
@@ -58,7 +61,7 @@ PAGES.gate = () => { const inv = (location.hash.match(/#i=([a-z0-9]+)/)||[])[1];
   const g=$("#guest"); if (g) g.onclick=()=>{ S.guest=true; save(); start(); }; if (S.house && !inv) { const b=document.createElement("button"); b.className="lnk"; b.textContent="← Вернуться в замок без входа"; b.onclick=()=>{ S.guest=true; save(); go("home"); }; V.append(b); } };
 /* Смена логина или пароля */
 PAGES.account = () => { const c=Cloud.conf(); if (!c) return go("gate"); V.innerHTML=`<h1>Логин и пароль</h1><form id="af" class="card"><h2 style="margin-top:0">Новые данные для входа</h2><p class="soft small">Старый пароль сразу перестанет подходить. На других устройствах, где ты уже вошёл, ничего не изменится.</p>${Auth.fields(true, LS("el-user")||"")}<button class="btn w" type="submit">Сохранить</button></form><button class="btn gh w" data-go="cab">Не менять</button>`; Auth.bind(async (l,p)=>{ await Auth.signUp("eldar",l,p,c); toast("Готово. Теперь входи с новыми данными"); go("cab"); }); };
-function start(){ if (!Cloud.conf() && !S.guest || /#i=/.test(location.hash)) return go("gate"); if (!S.house) return go("sort"); go("home"); }
+function start(){ if (Cloud.conf() && /#i=/.test(location.hash)) history.replaceState(null,"",location.pathname); if (!Cloud.conf() && !S.guest || /#i=/.test(location.hash)) return go("gate"); if (!S.house) return go("sort"); go("home"); }
 
 /* ---------- Распределение ---------- */
 PAGES.sort = () => { let i=0; const sc={ g:0,s:0,r:0,h:0 };
