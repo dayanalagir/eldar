@@ -39,4 +39,3 @@ if (!window.TEACHER) (() => {
   const redo=()=>{ PHOTO.applyAll(); if (!["lesson","exam","gate","prolog","sort"].includes(page)&&!document.querySelector(".modal")&&(V.querySelector(".pano")||V.querySelector('[style*="pano/"]'))) { const y=scrollY; go(page,typeof arg==="undefined"?"":arg,true); scrollTo(0,y); } };
   let busy=null, hall=false; PHOTO.sync=()=>busy ||= PHOTO.fetchNew(()=>{ if (!hall&&PHOTO.has("hall")) { hall=true; redo(); } }).then(n=>{ if (n) { redo(); toast("Замок преобразился"); } }).catch(()=>{}).finally(()=>{ busy=null; });
 })();
-if (!window.TEACHER) PHOTO.local().then(()=>PHOTO.applyAll()).catch(()=>{}).then(()=>{ applyUI(); start(); if (location.hash!=="#pv") { pull(); PHOTO.sync(); } });
