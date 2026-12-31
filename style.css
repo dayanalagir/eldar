@@ -272,3 +272,4 @@ body.dark .sci svg,body.dark .tile svg{filter:brightness(1.9) saturate(.8)}
 .tr18>div{padding:0;overflow:auto}#tr18>:not(img){margin-left:18px;margin-right:18px}#tr18 img{display:block;width:100%;height:190px;object-fit:cover}#tr18 h2{margin-top:12px}#tr18 p{min-height:6.2em}#tr18 .row{margin-bottom:18px}
 .sa18{display:block;width:100%;height:120px;border-radius:12px;margin:0 0 12px}@media (min-width:900px){.sa18{height:160px}}.fph svg{display:block}
 @media (max-width:560px){main[data-p=home] .pano.flat{height:min(46vh,380px)}}
+#view{overflow-wrap:break-word}#view [lang=de],#view .de,#view .ru{overflow-wrap:anywhere;hyphens:auto}.toast{overflow-wrap:anywhere}
