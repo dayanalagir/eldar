@@ -258,5 +258,7 @@ body[data-se=ny]:not(.dark){--bg:#eaf0ea;--line:#c9d5c8}body[data-se=winter]:not
 input[type=datetime-local],input[type=number]{padding:.6rem .8rem;border:2px solid var(--line);border-radius:12px;background:#fff;min-height:48px;max-width:100%}body.dark input[type=datetime-local],body.dark input[type=number]{color-scheme:dark}.phc{display:block;width:100%;text-align:left;background:none;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin:0 0 6px;min-height:44px}
 body.dark .sci svg,body.dark .tile svg{filter:brightness(1.9) saturate(.8)}
 @media (max-width:440px){table.t td{padding:.4rem .25rem;font-size:.84rem;overflow-wrap:anywhere}#shc table.t td{overflow-wrap:normal}}
-@media (max-width:560px){#nav [data-go=calls],#nav [data-go=fans]{display:none}}@media (min-width:900px){#nav{overflow-y:auto}#nav button{min-height:42px}}
+
 .loc{min-width:0}.loc b,.loc span{overflow-wrap:anywhere}
+.xin{margin:-2px 0 10px;padding:0 6px}.xin summary{min-height:36px;color:var(--soft);font-size:.9rem;cursor:pointer}.x16{gap:6px;margin-top:8px}.x16 .btn{text-align:left;justify-content:flex-start;max-width:100%;overflow-wrap:anywhere}
+.opt,.bub{overflow-wrap:anywhere}#view>.parch+.row,#view>.parch+.card{margin-top:12px}
